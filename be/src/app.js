@@ -1,5 +1,5 @@
 import express from "express";
-import { routes } from "./routes/auth/index.js";
+import { routes } from "./routes/index.js";
 import { errors, rateLimit } from "./middleware/error.js";
 
 export function createApp(dependencies) {
@@ -17,7 +17,7 @@ export function createApp(dependencies) {
   });
 
   // routes
-  app.use("/api/auth", routes(dependencies));
+  app.use("/api", routes(dependencies));
 
   app.use((req, res) => res.status(404).json({ error: "Route not found" }));
   app.use(errors);

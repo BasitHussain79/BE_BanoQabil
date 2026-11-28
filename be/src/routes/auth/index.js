@@ -16,7 +16,7 @@ import { publicUser } from "../../utils/errors.js";
 
 import { rateLimit } from "../../middleware/error.js";
 
-export function routes(dependencies) {
+export function authRoutes(dependencies) {
   const router = Router();
 
   const authLimit = rateLimit();
@@ -33,7 +33,7 @@ export function routes(dependencies) {
     respond((req) => account.signup(req.body), 201),
   );
   router.post(
-    "/auth/verify",
+    "/verify",
     authLimit,
     validate([
       body("email").isEmail().normalizeEmail(),
@@ -42,13 +42,13 @@ export function routes(dependencies) {
     respond((req) => account.verify(req.body)),
   );
   router.post(
-    "/auth/resend",
+    "/resend",
     authLimit,
     validate([body("email").isEmail().normalizeEmail()]),
     respond((req) => account.resend(req.body)),
   );
   router.post(
-    "/auth/login",
+    "/login",
     authLimit,
     validate(credentials),
     respond((req) => account.login(req.body)),
