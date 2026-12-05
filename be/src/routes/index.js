@@ -14,6 +14,7 @@ import { respond } from "../controllers/http.js";
 // import { imageService } from "../services/images.js";
 import { authRoutes } from "./auth/index.js";
 import { userRoutes } from "./user/index.js";
+import { categoryRoutes } from "./category/index.js";
 
 export function routes(dependencies) {
   const router = Router();
@@ -28,6 +29,7 @@ export function routes(dependencies) {
   
   router.use("/auth", authRoutes(dependencies));
   router.use("/users", userRoutes(dependencies));
+  router.use('/category', categoryRoutes(dependencies));
   
   return router;
 }

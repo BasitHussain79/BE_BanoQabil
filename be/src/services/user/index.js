@@ -16,7 +16,10 @@ export const userService = {
   },
   async password(user, oldPassword, password) {
     const fresh = await User.findById(user.id).select("+password");
-    assert(await bcrypt.compare(oldPassword, fresh.password), 401, "Invalid credentials");
+    const comparePassword = await bcrypt.compare(oldPassword, fresh.password);
+    console.log({comparePassword});
+    assert(comparePassword, 401, "Invalid credentials");
+    
     fresh.password = await bcrypt.hash(password, 12);
     await fresh.save();
     return { changed: true, note: "Previously issued tokens still expire normally" };

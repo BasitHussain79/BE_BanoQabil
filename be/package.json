@@ -5,7 +5,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node --env-file=.env src/server.js",
-    "dev": "node --watch --env-file=.env src/server.js"
+    "dev": "node --watch --env-file=.env src/server.js",
+    "admin": "node --env-file=.env scripts/promote-admin.js"
   },
   "keywords": [],
   "author": "",

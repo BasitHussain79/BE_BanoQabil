@@ -15,4 +15,12 @@ export const publicUser = (user) => ({
   phone: user.phone,
   role: user.role,
   verified: user.verified,
+  active: user.active
+});
+
+export const publicCategory = (data) => ({
+  id: data.id,
+  name: data.name,
+  slug: data.slug,
+  active: data.slug
 });
