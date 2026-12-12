@@ -14,6 +14,12 @@ export const validate = (rules) => [
 ];
 export const id = (name = "id") => param(name).isMongoId();
 
+export const onlyFields = (...allowedFields) => (req, res, next) => {
+  if (Object.keys(req.body ?? {}).some((field) => !allowedFields.includes(field)))
+    throw new AppError(422, "Invalid input; check required fields and limits");
+  next();
+};
+
 export const credentials = [
   body("email").isEmail().normalizeEmail(),
   body("password")

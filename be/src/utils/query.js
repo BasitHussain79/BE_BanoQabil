@@ -1,4 +1,5 @@
 export const pagination = ({ page = 1, limit = 20 } = {}) => ({ skip: (page - 1) * limit, limit });
+
 export function listingQuery(query) {
   const filter = { status: "published", deleted: false };
   if (query.q)

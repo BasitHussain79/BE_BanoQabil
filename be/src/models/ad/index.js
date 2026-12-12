@@ -13,14 +13,14 @@ const adSchema = new Schema(
     city: { type: String, required: true, maxlength: 80 },
     status: {
       type: String,
-      enum: ["draft", "pending", "published", "sold", "archived"],
+      enum: ["draft", "pending", "published", "rejected", "sold", "archived"],
       default: "draft",
     },
     condition: { type: String, enum: ["new", "used"], default: "used" },
     deleted: { type: Boolean, default: false },
     images: [{ publicId: String, url: String }],
   },
-    { timestamps: true, optimisticConcurrency: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 adSchema.index({ status: 1, deleted: 1, createdAt: -1 });
